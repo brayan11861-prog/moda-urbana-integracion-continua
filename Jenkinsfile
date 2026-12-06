@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -5,33 +6,42 @@ pipeline {
 
         stage('Verificar herramientas') {
             steps {
-                bat 'java -version'
-                bat 'mvn -version'
-                bat 'docker --version'
+                sh '''
+                    echo "===== VERIFICANDO HERRAMIENTAS ====="
+                    java -version
+                    mvn -version
+                    docker --version
+                    git --version
+                '''
             }
         }
 
         stage('Compilar proyecto') {
             steps {
-                bat 'mvn -B clean package'
+                echo 'Compilando proyecto MODA URBANA...'
+                sh 'mvn -B clean package'
             }
         }
 
         stage('Construir imagen Docker') {
             steps {
-                bat 'docker build -t moda-urbana-app:jenkins .'
+                echo 'Construyendo imagen Docker...'
+                sh 'docker build -t moda-urbana-app:${BUILD_NUMBER} .'
             }
         }
     }
-    
+
     post {
         success {
-            echo 'MODA URBANA: Integracion continua exitosa.'
+            echo 'MODA URBANA: Pipeline ejecutado correctamente.'
         }
 
         failure {
             echo 'MODA URBANA: Se produjo un error en el Pipeline.'
         }
+
+        always {
+            echo 'Finalizo la ejecucion del Pipeline.'
+        }
     }
 }
-
