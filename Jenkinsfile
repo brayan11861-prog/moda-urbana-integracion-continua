@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -11,7 +10,6 @@ pipeline {
                     java -version
                     mvn -version
                     docker --version
-                    git --version
                 '''
             }
         }
@@ -41,7 +39,7 @@ pipeline {
         }
 
         always {
-            echo 'Finalizo la ejecucion del Pipeline.'
+            echo 'Finalizó la ejecución del Pipeline.'
         }
     }
 }
