@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -6,7 +7,7 @@ pipeline {
         stage('Verificar herramientas') {
             steps {
                 sh '''
-                    echo "===== VERIFICANDO HERRAMIENTAS ====="
+                    echo "===== MODA URBANA ====="
                     java -version
                     mvn -version
                     docker --version
@@ -16,30 +17,33 @@ pipeline {
 
         stage('Compilar proyecto') {
             steps {
-                echo 'Compilando proyecto MODA URBANA...'
+                echo 'Compilando proyecto...'
                 sh 'mvn -B clean package'
             }
         }
 
         stage('Construir imagen Docker') {
             steps {
-                echo 'Construyendo imagen Docker...'
+                echo 'Construyendo imagen...'
                 sh 'docker build -t moda-urbana-app:${BUILD_NUMBER} .'
+            }
+        }
+
+        stage('Verificar Docker') {
+            steps {
+                sh 'docker images'
             }
         }
     }
 
     post {
         success {
-            echo 'MODA URBANA: Pipeline ejecutado correctamente.'
+            echo 'MODA URBANA: Integracion continua exitosa.'
         }
 
         failure {
-            echo 'MODA URBANA: Se produjo un error en el Pipeline.'
-        }
-
-        always {
-            echo 'Finalizó la ejecución del Pipeline.'
+            echo 'MODA URBANA: Error en el Pipeline.'
         }
     }
 }
+
