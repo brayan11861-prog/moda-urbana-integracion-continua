@@ -7,31 +7,26 @@ pipeline {
         stage('Verificar herramientas') {
             steps {
                 sh '''
-                    echo "===== MODA URBANA ====="
+                    echo "===== VERIFICANDO HERRAMIENTAS ====="
                     java -version
                     mvn -version
                     docker --version
+                    docker ps
                 '''
             }
         }
 
         stage('Compilar proyecto') {
             steps {
-                echo 'Compilando proyecto...'
+                echo 'Compilando proyecto MODA URBANA...'
                 sh 'mvn -B clean package'
             }
         }
 
         stage('Construir imagen Docker') {
             steps {
-                echo 'Construyendo imagen...'
-                sh 'docker build -t moda-urbana-app:${BUILD_NUMBER} .'
-            }
-        }
-
-        stage('Verificar Docker') {
-            steps {
-                sh 'docker images'
+                echo 'Construyendo imagen Docker...'
+                sh 'docker build -t moda-urbana-app:jenkins .'
             }
         }
     }
@@ -42,8 +37,11 @@ pipeline {
         }
 
         failure {
-            echo 'MODA URBANA: Error en el Pipeline.'
+            echo 'MODA URBANA: Se produjo un error en el Pipeline.'
+        }
+
+        always {
+            echo 'Finalizo la ejecucion del Pipeline.'
         }
     }
 }
-
