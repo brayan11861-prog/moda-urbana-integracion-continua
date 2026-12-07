@@ -10,6 +10,7 @@ on:
 
 jobs:
   build:
+    name: Compilar y probar Moda Urbana
     runs-on: ubuntu-latest
 
     steps:
@@ -19,9 +20,9 @@ jobs:
       - name: Configurar Java
         uses: actions/setup-java@v4
         with:
+          distribution: temurin
           java-version: '17'
-          distribution: 'temurin'
           cache: maven
 
-      - name: Compilar y probar con Maven
-        run: mvn --batch-mode clean verify
+      - name: Compilar y ejecutar pruebas
+        run: mvn -B clean verify
